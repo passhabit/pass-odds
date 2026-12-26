@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'">
+<title>Pass Odds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Pass Odds</h1>
+  <p class="lead">Turn a practice score into a chance of passing.</p>
+  <form id="f">
+    <fieldset>
+      <legend>Your Practice</legend>
+      <label>Questions answered <input id="answered" type="number" min="1" max="20000" value="200"></label>
+      <label>Answered right <input id="right" type="number" min="0" max="20000" value="150"></label>
+    </fieldset>
+    <fieldset>
+      <legend>The Real Exam</legend>
+      <label>Scored questions <input id="questions" type="number" min="1" max="1000" value="150"></label>
+      <label>Percent to pass <input id="pass" type="number" min="1" max="100" step="any" value="70"></label>
+    </fieldset>
+  </form>
+  <section aria-live="polite">
+    <p id="big"></p>
+    <div class="track" aria-hidden="true"><i id="bar"></i></div>
+    <p id="say"></p>
+    <p id="goal"></p>
+  </section>
+  <p class="note">Use your record on questions you hadn't seen before. Repeats make the number look better than it is. This is an estimate, not a promise.</p>
+  <p class="note">Made by <a href="https://passhabit.com/" target="_blank" rel="noopener">Pass Habit</a>, practice for licensing exams.</p>
+</main>
+<script src="passodds.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
